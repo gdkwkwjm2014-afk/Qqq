@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Подарки</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #121212;
+            color: white;
+            padding: 20px;
+            padding-bottom: 80px;
+            min-height: 100vh;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #4CAF50;
+        }
+        
+        h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .login-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .gift-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .gift-btn {
+            background-color: #2d2d2d;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .empty-gifts {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+        
+        .nav-menu {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: #1e1e1e;
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #333;
+        }
+        
+        .nav-item {
+            color: #888;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .nav-item.active {
+            color: #4CAF50;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Парсер</h1>
+            <h2>MARKET</h2>
+        </div>
+        
+        <button class="login-btn">Войти</button>
+        
+        <div class="gift-actions">
+            <button class="gift-btn">Добавить</button>
+            <button class="gift-btn">Вывести</button>
+            <button class="gift-btn">Продать</button>
+            <button class="gift-btn">Отправить</button>
+        </div>
+        
+        <div class="empty-gifts">
+            <h3>Подарков нет</h3>
+        </div>
+    </div>
+    
+    <div class="nav-menu">
+        <a href="index.html" class="nav-item">Маркет</a>
+        <a href="gifts.html" class="nav-item active">Подарки</a>
+        <a href="seasons.html" class="nav-item">Сезоны</a>
+        <a href="partners.html" class="nav-item">Партнеры</a>
+        <a href="profile.html" class="nav-item">Профиль</a>
+    </div>
+
+    <script>
+        document.querySelectorAll('.nav-item').forEach(item => {
+            if (item.href === window.location.href) {
+                item.classList.add('active');
+            } else {
+                item.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
